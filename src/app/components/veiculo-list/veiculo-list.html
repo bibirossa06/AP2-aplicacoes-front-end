@@ -1,0 +1,88 @@
+<div class="list-card glass-panel">
+  <div class="list-header">
+    <h3 class="glow-text">Frota Registrada</h3>
+    <p class="subtitle">Lista completa de veículos cadastrados na aplicação e sincronizados na API.</p>
+  </div>
+
+  <!-- Alerta de Erro de Carregamento -->
+  <div *ngIf="mensagemErro" class="alert alert-danger animate-fade">
+    <span>{{ mensagemErro }}</span>
+    <button type="button" class="btn-refresh" (click)="carregarVeiculos()">Tentar Novamente</button>
+  </div>
+
+  <!-- Estado de Carregamento (Loading) -->
+  <div *ngIf="loading" class="loading-state">
+    <div class="large-spinner"></div>
+    <p>Carregando dados da frota...</p>
+  </div>
+
+  <!-- Estado Vazio (Sem registros) -->
+  <div *ngIf="!loading && veiculos.length === 0" class="empty-state animate-fade">
+    <div class="empty-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-12 h-12">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" />
+      </svg>
+    </div>
+    <h4>Nenhum veículo encontrado</h4>
+    <p>A base de dados do servidor está vazia. Adicione o primeiro veículo no formulário ao lado para começar.</p>
+  </div>
+
+  <!-- Tabela de Veículos -->
+  <div *ngIf="!loading && veiculos.length > 0" class="table-container animate-fade">
+    <table class="custom-table">
+      <thead>
+        <tr>
+          <th>Marca</th>
+          <th>Modelo</th>
+          <th>Ano</th>
+          <th>Cor</th>
+          <th>Placa</th>
+          <th>Combustível</th>
+          <th>Status</th>
+          <th class="actions-column">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let v of veiculos">
+          <td class="font-bold">{{ v.marca }}</td>
+          <td>{{ v.modelo }}</td>
+          <td class="text-secondary">{{ v.ano }}</td>
+          <td>{{ v.cor }}</td>
+          <td><span class="placa-badge">{{ v.placa }}</span></td>
+          <td>{{ v.combustivel }}</td>
+          <td>
+            <span [class]="v.disponivel ? 'badge badge-success' : 'badge badge-danger'">
+              <span class="dot"></span>
+              {{ v.disponivel ? 'Disponível' : 'Indisponível' }}
+            </span>
+          </td>
+          <td class="actions-cell">
+            <!-- Ações -->
+            <button 
+              type="button" 
+              class="action-btn edit-btn" 
+              (click)="onEditar(v)"
+              title="Editar Veículo"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L6.83 20.013a4.5 4.5 0 0 1-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 0 1 1.13-1.897L16.863 4.487Zm0 0L19.5 7.125" />
+              </svg>
+              Editar
+            </button>
+            <button 
+              type="button" 
+              class="action-btn delete-btn" 
+              (click)="onExcluir(v.id, v.modelo)"
+              title="Excluir Veículo"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-1.8c0-.621-.504-1.125-1.125-1.125h-2.25c-.621 0-1.125.504-1.125 1.125v1.8M8.25 6.75h8.25" />
+              </svg>
+              Excluir
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
